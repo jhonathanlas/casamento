@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ilan & Jhonathan — 02.05.2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --sage: #7a8c6e; --sage-light: #a8bc96; --sage-dark: #4a5c3e;
+    --cream: #f5f0e8; --navy: #2c3e50; --gold: #c9a84c; --text: #3a3a3a; --muted: #777;
+  }
+  body { font-family: 'Raleway', sans-serif; background: var(--cream); color: var(--text); min-height: 100vh; }
+ 
+  #setup-banner { background: #fff3cd; border-bottom: 2px solid #f0c040; padding: 14px 20px; font-size: 13px; color: #7a5c00; line-height: 1.7; display: none; }
+  #setup-banner strong { display: block; font-size: 15px; margin-bottom: 6px; }
+  #setup-banner code { background: rgba(0,0,0,0.08); padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 12px; }
+  #setup-banner.show { display: block; }
+ 
+  .hero { background: linear-gradient(160deg, var(--sage-dark) 0%, var(--sage) 55%, var(--sage-light) 100%); padding: 70px 24px 55px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+  .monogram { font-family: 'Playfair Display', serif; font-style: italic; font-size: 18px; color: rgba(255,255,255,0.65); letter-spacing: 5px; margin-bottom: 18px; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 400; color: white; line-height: 1.1; margin-bottom: 10px; }
+  .hero h1 span { display: block; font-style: italic; }
+  .date-line { font-size: 12px; letter-spacing: 6px; color: rgba(255,255,255,0.6); margin-bottom: 22px; text-transform: uppercase; }
+  .divider-ornament { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 22px 0; }
+  .divider-ornament::before, .divider-ornament::after { content: ''; height: 1px; width: 70px; background: rgba(255,255,255,0.3); }
+  .divider-ornament span { color: var(--gold); font-size: 18px; }
+  .tagline { font-size: 15px; color: rgba(255,255,255,0.75); font-weight: 300; letter-spacing: 0.5px; line-height: 1.8; }
+ 
+  .private-link-bar { background: var(--navy); padding: 10px 20px; text-align: center; }
+  .private-link-bar a { font-size: 12px; color: var(--gold); letter-spacing: 1px; text-decoration: none; opacity: 0.8; cursor: pointer; }
+  .private-link-bar a:hover { opacity: 1; }
+ 
+  .countdown-bar { background: #1a2736; padding: 24px; text-align: center; }
+  .countdown-bar p { font-size: 10px; letter-spacing: 4px; color: rgba(255,255,255,0.45); text-transform: uppercase; margin-bottom: 14px; }
+  .countdown-grid { display: flex; justify-content: center; gap: 20px; }
+  .cd-item { text-align: center; }
+  .cd-num { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; width: 64px; height: 58px; display: flex; align-items: center; justify-content: center; font-size: 26px; color: white; font-family: 'Playfair Display', serif; }
+  .cd-label { font-size: 9px; color: rgba(255,255,255,0.35); letter-spacing: 2px; text-transform: uppercase; margin-top: 7px; }
+ 
+  .section-header { text-align: center; padding: 50px 28px 28px; }
+  .section-label { font-size: 10px; letter-spacing: 5px; color: var(--sage); text-transform: uppercase; margin-bottom: 12px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 400; color: var(--navy); margin-bottom: 12px; }
+  .section-desc { font-size: 14px; color: var(--muted); line-height: 1.8; max-width: 500px; margin: 0 auto; font-weight: 300; }
+ 
+  .upload-form { max-width: 600px; margin: 0 auto; padding: 0 20px 20px; }
+  .name-input-wrap { background: white; border-radius: 12px; border: 1.5px solid #e0ddd6; display: flex; align-items: center; padding: 0 16px; gap: 10px; margin-bottom: 14px; transition: border-color .2s; }
+  .name-input-wrap:focus-within { border-color: var(--sage); }
+  .name-input-wrap input { border: none; outline: none; font-family: 'Raleway', sans-serif; font-size: 15px; padding: 15px 0; flex: 1; background: transparent; color: var(--text); }
+  .name-input-wrap input::placeholder { color: #bbb; }
+ 
+  .upload-zone { border: 2px dashed var(--sage-light); border-radius: 16px; padding: 44px 24px; text-align: center; background: white; cursor: pointer; transition: all .3s; margin-bottom: 14px; }
+  .upload-zone:hover, .upload-zone.drag-over { border-color: var(--sage-dark); background: #f0f5ec; }
+  .upload-icon { width: 60px; height: 60px; background: var(--cream); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; }
+  .upload-title { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--navy); margin-bottom: 8px; }
+  .upload-hint { font-size: 13px; color: var(--muted); margin-bottom: 22px; line-height: 1.7; }
+  .upload-btn { background: var(--sage-dark); color: white; border: none; padding: 13px 32px; border-radius: 40px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; font-family: 'Raleway', sans-serif; font-weight: 600; cursor: pointer; }
+  .upload-btn:hover { background: var(--sage); }
+  #file-input { display: none; }
+ 
+  .preview-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+  .preview-item { aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #e8e4dc; position: relative; }
+  .preview-item img { width: 100%; height: 100%; object-fit: cover; }
+  .preview-item .remove-btn { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; background: rgba(0,0,0,0.6); border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: white; font-size: 11px; font-weight: 700; }
+  .progress-wrap { background: #e0ddd6; border-radius: 40px; height: 6px; overflow: hidden; margin-bottom: 12px; display: none; }
+  .progress-bar { height: 100%; background: var(--sage-dark); border-radius: 40px; transition: width .3s; width: 0%; }
+  .submit-btn { width: 100%; background: var(--sage-dark); color: white; border: none; padding: 17px; border-radius: 12px; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; font-family: 'Raleway', sans-serif; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .submit-btn:hover { background: var(--sage); }
+  .submit-btn:disabled { background: #bbb; cursor: not-allowed; }
+ 
+  .success-screen { text-align: center; padding: 40px 20px 60px; display: none; }
+  .success-icon { width: 72px; height: 72px; background: #e8f0e3; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+  .success-title { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--navy); margin-bottom: 10px; }
+  .success-desc { font-size: 14px; color: var(--muted); line-height: 1.8; }
+  .send-more-btn { margin-top: 24px; background: transparent; border: 1.5px solid var(--sage); color: var(--sage-dark); padding: 11px 28px; border-radius: 40px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; font-family: 'Raleway', sans-serif; cursor: pointer; }
+  .send-more-btn:hover { background: var(--sage-dark); color: white; }
+ 
+  /* ── PRIVATE PAGE ── */
+  #private-page { display: none; min-height: 100vh; }
+ 
+  .login-screen { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 24px; background: var(--navy); }
+  .login-logo { font-family: 'Playfair Display', serif; font-style: italic; font-size: 36px; color: white; margin-bottom: 6px; }
+  .login-sub { font-size: 11px; letter-spacing: 4px; color: rgba(255,255,255,0.4); text-transform: uppercase; margin-bottom: 40px; }
+  .login-card { background: white; border-radius: 20px; padding: 36px 28px; width: 100%; max-width: 380px; }
+  .login-card h2 { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 400; color: var(--navy); margin-bottom: 8px; }
+  .login-card p { font-size: 13px; color: var(--muted); margin-bottom: 28px; line-height: 1.7; }
+  .login-field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  .login-field label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+  .login-field input { border: 1.5px solid #e0ddd6; border-radius: 10px; padding: 14px 16px; font-family: 'Raleway', sans-serif; font-size: 15px; color: var(--text); outline: none; transition: border-color .2s; }
+  .login-field input:focus { border-color: var(--sage); }
+  .login-btn { width: 100%; background: var(--sage-dark); color: white; border: none; padding: 15px; border-radius: 10px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; font-family: 'Raleway', sans-serif; font-weight: 600; cursor: pointer; margin-top: 8px; }
+  .login-btn:hover { background: var(--sage); }
+  .login-error { font-size: 13px; color: #c0392b; text-align: center; margin-top: 12px; display: none; }
+  .login-error.show { display: block; }
+  .back-link { font-size: 12px; color: #ccc; margin-top: 20px; text-align: center; cursor: pointer; }
+  .back-link:hover { color: var(--sage); }
+ 
+  .pg-header { background: var(--sage-dark); padding: 28px 24px 20px; display: flex; align-items: center; justify-content: space-between; }
+  .pg-header-left h2 { font-family: 'Playfair Display', serif; font-size: 22px; color: white; font-weight: 400; }
+  .pg-header-left p { font-size: 11px; color: rgba(255,255,255,0.5); letter-spacing: 2px; margin-top: 2px; }
+  .pg-logout { background: rgba(255,255,255,0.15); color: white; border: none; padding: 8px 16px; border-radius: 20px; font-size: 12px; font-family: 'Raleway', sans-serif; cursor: pointer; }
+  .pg-logout:hover { background: rgba(255,255,255,0.25); }
+ 
+  .pg-stats { display: flex; gap: 12px; padding: 20px 20px 0; }
+  .pg-stat { flex: 1; background: white; border-radius: 12px; padding: 16px; text-align: center; }
+  .pg-stat-num { font-family: 'Playfair Display', serif; font-size: 30px; color: var(--navy); }
+  .pg-stat-label { font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+ 
+  .pg-controls { padding: 16px 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .pg-filter { flex: 1; min-width: 120px; background: white; border: 1.5px solid #e0ddd6; border-radius: 10px; padding: 10px 14px; font-family: 'Raleway', sans-serif; font-size: 13px; color: var(--text); outline: none; }
+  .pg-download-all { background: var(--sage-dark); color: white; border: none; padding: 10px 18px; border-radius: 10px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; font-family: 'Raleway', sans-serif; cursor: pointer; white-space: nowrap; }
+  .pg-download-all:hover { background: var(--sage); }
+ 
+  .pg-gallery { padding: 4px 20px 60px; }
+  .pg-gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .pg-card { border-radius: 12px; overflow: hidden; background: white; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+  .pg-card-img-wrap { position: relative; aspect-ratio: 1; overflow: hidden; }
+  .pg-card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; transition: transform .3s; }
+  .pg-card-img-wrap:hover img { transform: scale(1.04); }
+  .pg-card-dl { position: absolute; bottom: 6px; right: 6px; background: rgba(0,0,0,0.55); color: white; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .pg-meta { padding: 8px 10px; display: flex; align-items: center; gap: 7px; }
+  .pg-avatar { width: 24px; height: 24px; border-radius: 50%; background: var(--sage); display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 600; color: white; flex-shrink: 0; }
+  .pg-name { font-size: 12px; color: var(--muted); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pg-time { font-size: 10px; color: #ccc; white-space: nowrap; }
+  .pg-empty { grid-column: 1/-1; text-align: center; padding: 60px 0; color: var(--muted); font-style: italic; font-size: 15px; line-height: 2; }
+ 
+  .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.93); display: none; align-items: center; justify-content: center; z-index: 999; padding: 20px; flex-direction: column; gap: 12px; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 78vh; border-radius: 8px; object-fit: contain; }
+  .lightbox-close { position: absolute; top: 20px; right: 24px; color: white; font-size: 28px; cursor: pointer; background: none; border: none; }
+  .lightbox-name { color: rgba(255,255,255,0.55); font-size: 13px; letter-spacing: 1px; }
+  .lightbox-dl { background: var(--sage-dark); color: white; border: none; padding: 10px 24px; border-radius: 40px; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; font-family: 'Raleway', sans-serif; cursor: pointer; }
+ 
+  .toast { position: fixed; bottom: 36px; left: 50%; transform: translateX(-50%); background: var(--sage-dark); color: white; padding: 14px 28px; border-radius: 40px; font-size: 14px; opacity: 0; transition: opacity .3s; pointer-events: none; white-space: nowrap; z-index: 1000; }
+  .toast.show { opacity: 1; }
+  .toast.error { background: #c0392b; }
+ 
+  footer { background: var(--navy); padding: 40px 24px; text-align: center; }
+  footer p { font-family: 'Playfair Display', serif; font-style: italic; color: rgba(255,255,255,0.45); font-size: 15px; line-height: 1.9; }
+  footer .hearts { color: var(--gold); font-size: 18px; margin: 12px 0; display: block; letter-spacing: 8px; }
+ 
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 38px; }
+    .countdown-grid { gap: 10px; }
+    .cd-num { width: 56px; height: 52px; font-size: 22px; }
+    .preview-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+ 
+<div id="setup-banner">
+  <strong>⚙️ Configure o Supabase para ativar o álbum</strong>
+  Substitua <code>SUPABASE_URL</code>, <code>SUPABASE_ANON_KEY</code> e defina sua <code>GALLERY_PASSWORD</code> no código.
+  Consulte o arquivo <strong>INSTRUCOES.md</strong> para o passo a passo completo.
+</div>
+ 
+<!-- ════════════════════════════════ -->
+<!--  PÁGINA PÚBLICA — convidados    -->
+<!-- ════════════════════════════════ -->
+<div id="public-page">
+  <section class="hero">
+    <div class="monogram">I &amp; J</div>
+    <h1>Ilan<span>&amp; Jhonathan</span></h1>
+    <p class="date-line">02 · 05 · 2026</p>
+    <div class="divider-ornament"><span>✦</span></div>
+    <p class="tagline">Compartilhe os momentos mais especiais<br>do nosso grande dia 💚</p>
+  </section>
+ 
+  <div class="private-link-bar">
+    <a onclick="showPrivatePage()">🔒 Área privada dos noivos</a>
+  </div>
+ 
+  <div class="countdown-bar">
+    <p>Contagem regressiva para o grande dia</p>
+    <div class="countdown-grid">
+      <div class="cd-item"><div class="cd-num" id="cd-days">—</div><div class="cd-label">Dias</div></div>
+      <div class="cd-item"><div class="cd-num" id="cd-hours">—</div><div class="cd-label">Horas</div></div>
+      <div class="cd-item"><div class="cd-num" id="cd-mins">—</div><div class="cd-label">Min</div></div>
+      <div class="cd-item"><div class="cd-num" id="cd-secs">—</div><div class="cd-label">Seg</div></div>
+    </div>
+  </div>
+ 
+  <div class="section-header">
+    <p class="section-label">Álbum coletivo</p>
+    <h2 class="section-title">Suas fotos, nossa história</h2>
+    <p class="section-desc">Escaneie o QR Code, escolha suas melhores fotos e envie para o nosso álbum. Cada clique faz parte da nossa memória para sempre. 🌿</p>
+  </div>
+ 
+  <div class="upload-form" id="upload-form">
+    <div class="name-input-wrap">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      <input type="text" id="sender-name" placeholder="Seu nome (para identificar as fotos)" maxlength="40">
+    </div>
+    <div class="upload-zone" id="upload-zone">
+      <input type="file" id="file-input" accept="image/*" multiple>
+      <div class="upload-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--sage-dark)" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      </div>
+      <p class="upload-title">Toque para escolher fotos</p>
+      <p class="upload-hint">Selecione várias fotos de uma só vez<br>JPG, PNG, HEIC — até 10MB por foto</p>
+      <button class="upload-btn" onclick="document.getElementById('file-input').click()">Selecionar Fotos</button>
+    </div>
+    <div id="preview-section" style="display:none">
+      <div class="preview-grid" id="preview-grid"></div>
+    </div>
+    <div class="progress-wrap" id="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+    <div id="submit-wrap" style="display:none">
+      <button class="submit-btn" id="submit-btn" onclick="submitPhotos()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+        Enviar fotos para o álbum
+      </button>
+    </div>
+  </div>
+ 
+  <div class="success-screen" id="success-screen">
+    <div class="success-icon">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--sage-dark)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h2 class="success-title">Fotos enviadas!</h2>
+    <p class="success-desc">Obrigado por compartilhar esses momentos com a gente 💚<br>Elas farão parte da nossa memória para sempre.</p>
+    <button class="send-more-btn" onclick="resetForm()">Enviar mais fotos</button>
+  </div>
+ 
+  <footer>
+    <span class="hearts">✦ ✦ ✦</span>
+    <p>Obrigado por fazer parte<br>do nosso dia mais especial.</p>
+    <span class="hearts" style="margin-top:16px;">I &amp; J — 02.05.2026</span>
+  </footer>
+</div>
+ 
+<!-- ════════════════════════════════ -->
+<!--  PÁGINA PRIVADA — noivos        -->
+<!-- ════════════════════════════════ -->
+<div id="private-page">
+ 
+  <!-- Tela de login -->
+  <div class="login-screen" id="login-screen">
+    <div class="login-logo">I &amp; J</div>
+    <div class="login-sub">Área exclusiva dos noivos</div>
+    <div class="login-card">
+      <h2>Galeria privada 🔒</h2>
+      <p>Todas as fotos enviadas pelos convidados, guardadas só para vocês dois verem e baixarem.</p>
+      <div class="login-field">
+        <label>Senha</label>
+        <input type="password" id="login-password" placeholder="Digite a senha secreta" onkeydown="if(event.key==='Enter') doLogin()">
+      </div>
+      <button class="login-btn" onclick="doLogin()">Entrar na galeria</button>
+      <p class="login-error" id="login-error">Senha incorreta. Tente novamente.</p>
+      <p class="back-link" onclick="showPublicPage()">← Voltar para o álbum</p>
+    </div>
+  </div>
+ 
+  <!-- Galeria (após login) -->
+  <div id="gallery-content" style="display:none">
+    <div class="pg-header">
+      <div class="pg-header-left">
+        <h2>Nossa galeria ✨</h2>
+        <p>Ilan &amp; Jhonathan — 02.05.2026</p>
+      </div>
+      <button class="pg-logout" onclick="doLogout()">Sair</button>
+    </div>
+ 
+    <div class="pg-stats">
+      <div class="pg-stat"><div class="pg-stat-num" id="stat-total">—</div><div class="pg-stat-label">Fotos</div></div>
+      <div class="pg-stat"><div class="pg-stat-num" id="stat-guests">—</div><div class="pg-stat-label">Convidados</div></div>
+    </div>
+ 
+    <div class="pg-controls">
+      <select class="pg-filter" id="filter-guest" onchange="filterGallery()">
+        <option value="">Todos os convidados</option>
+      </select>
+      <button class="pg-download-all" onclick="downloadAll()">⬇ Baixar todas</button>
+    </div>
+ 
+    <div class="pg-gallery">
+      <div class="pg-gallery-grid" id="pg-gallery-grid">
+        <div class="pg-empty">Nenhuma foto ainda.<br>Aguardando os convidados enviarem.</div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="">
+  <p class="lightbox-name" id="lightbox-name"></p>
+  <button class="lightbox-dl" onclick="downloadCurrent()">⬇ Baixar esta foto</button>
+</div>
+ 
+<div class="toast" id="toast"></div>
+ 
+<script>
+  // ══════════════════════════════════════
+  //  ⚙️  CONFIGURE AQUI
+  // ══════════════════════════════════════
+  const SUPABASE_URL      = 'COLE_SUA_URL_AQUI';
+  const SUPABASE_ANON_KEY = 'COLE_SUA_CHAVE_AQUI';
+  const BUCKET_NAME       = 'wedding-photos';
+  const GALLERY_PASSWORD  = 'ilan&jhonathan2026'; // ← TROQUE PELA SENHA QUE QUISER
+  // ══════════════════════════════════════
+ 
+  let supabase = null, configured = false;
+  let allPhotos = [], lbUrl = '', lbName = '';
+ 
+  function initSupabase() {
+    if (SUPABASE_URL.includes('COLE') || SUPABASE_ANON_KEY.includes('COLE')) {
+      document.getElementById('setup-banner').classList.add('show');
+      return false;
+    }
+    supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    configured = true;
+    return true;
+  }
+ 
+  // ── Routing ──
+  function showPrivatePage() {
+    document.getElementById('public-page').style.display = 'none';
+    document.getElementById('private-page').style.display = 'block';
+    setTimeout(() => document.getElementById('login-password').focus(), 100);
+  }
+  function showPublicPage() {
+    document.getElementById('public-page').style.display = 'block';
+    document.getElementById('private-page').style.display = 'none';
+  }
+ 
+  // ── Login ──
+  function doLogin() {
+    const pw = document.getElementById('login-password').value;
+    if (pw === GALLERY_PASSWORD) {
+      document.getElementById('login-error').classList.remove('show');
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('gallery-content').style.display = 'block';
+      loadPrivateGallery();
+    } else {
+      document.getElementById('login-error').classList.add('show');
+      document.getElementById('login-password').value = '';
+    }
+  }
+  function doLogout() {
+    document.getElementById('gallery-content').style.display = 'none';
+    document.getElementById('login-screen').style.display = 'flex';
+    document.getElementById('login-password').value = '';
+  }
+ 
+  // ── Countdown ──
+  const wedding = new Date('2026-05-02T16:00:00');
+  function tick() {
+    let d = wedding - new Date();
+    if (d < 0) d = 0;
+    const days = Math.floor(d/86400000); d -= days*86400000;
+    const h = Math.floor(d/3600000); d -= h*3600000;
+    const m = Math.floor(d/60000); d -= m*60000;
+    const s = Math.floor(d/1000);
+    document.getElementById('cd-days').textContent = days;
+    document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(s).padStart(2,'0');
+  }
+  tick(); setInterval(tick, 1000);
+ 
+  // ── Upload ──
+  let selectedFiles = [];
+  const fileInput = document.getElementById('file-input');
+  const uploadZone = document.getElementById('upload-zone');
+  const previewGrid = document.getElementById('preview-grid');
+ 
+  fileInput.addEventListener('change', e => addFiles(Array.from(e.target.files)));
+  uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
+  uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
+  uploadZone.addEventListener('drop', e => { e.preventDefault(); uploadZone.classList.remove('drag-over'); addFiles(Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'))); });
+ 
+  function addFiles(files) {
+    files.forEach(f => {
+      if (f.size > 10*1024*1024) { showToast('Arquivo muito grande (máx 10MB): '+f.name, true); return; }
+      selectedFiles.push(f);
+      const r = new FileReader();
+      r.onload = ev => {
+        const idx = selectedFiles.length-1;
+        const d = document.createElement('div');
+        d.className = 'preview-item';
+        d.innerHTML = `<img src="${ev.target.result}"><button class="remove-btn" onclick="removeFile(${idx},this)">✕</button>`;
+        previewGrid.appendChild(d);
+      };
+      r.readAsDataURL(f);
+    });
+    syncUI();
+  }
+  function removeFile(idx, btn) { selectedFiles[idx]=null; btn.closest('.preview-item').remove(); syncUI(); }
+  function syncUI() {
+    const alive = selectedFiles.filter(Boolean);
+    document.getElementById('preview-section').style.display = alive.length ? 'block' : 'none';
+    document.getElementById('submit-wrap').style.display = alive.length ? 'block' : 'none';
+  }
+ 
+  async function submitPhotos() {
+    if (!configured) { showToast('Configure o Supabase primeiro!', true); return; }
+    const name = document.getElementById('sender-name').value.trim() || 'Convidado';
+    const files = selectedFiles.filter(Boolean);
+    if (!files.length) return;
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true; btn.textContent = 'Enviando...';
+    const pw = document.getElementById('progress-wrap');
+    const pb = document.getElementById('progress-bar');
+    pw.style.display = 'block';
+    let done=0, errs=0;
+    for (const file of files) {
+      const ext = file.name.split('.').pop();
+      const safe = name.replace(/\s+/g,'-').replace(/[^a-zA-Z0-9\-]/g,'');
+      const path = `${Date.now()}-${safe}-${Math.random().toString(36).slice(2)}.${ext}`;
+      const { error: ue } = await supabase.storage.from(BUCKET_NAME).upload(path, file, { contentType: file.type, upsert: false });
+      if (ue) errs++;
+      else {
+        const { data: ud } = supabase.storage.from(BUCKET_NAME).getPublicUrl(path);
+        await supabase.from('photos').insert({ file_path: path, public_url: ud.publicUrl, sender_name: name, uploaded_at: new Date().toISOString() });
+      }
+      done++;
+      pb.style.width = Math.round(done/files.length*100)+'%';
+    }
+    setTimeout(() => { pw.style.display='none'; pb.style.width='0%'; }, 800);
+    selectedFiles=[]; previewGrid.innerHTML=''; fileInput.value=''; document.getElementById('sender-name').value='';
+    if (errs===0) {
+      document.getElementById('upload-form').style.display = 'none';
+      document.getElementById('success-screen').style.display = 'block';
+    } else {
+      showToast(`${done-errs} enviadas, ${errs} falharam`, true);
+      btn.disabled=false;
+    }
+  }
+  function resetForm() {
+    document.getElementById('upload-form').style.display='block';
+    document.getElementById('success-screen').style.display='none';
+    const btn=document.getElementById('submit-btn');
+    btn.disabled=false;
+    btn.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg> Enviar fotos para o álbum';
+    syncUI();
+  }
+ 
+  // ── Private Gallery ──
+  async function loadPrivateGallery() {
+    if (!configured) return;
+    const { data } = await supabase.from('photos').select('*').order('uploaded_at', { ascending: false });
+    allPhotos = data || [];
+    document.getElementById('stat-total').textContent = allPhotos.length;
+    document.getElementById('stat-guests').textContent = new Set(allPhotos.map(p=>p.sender_name)).size;
+    const sel = document.getElementById('filter-guest');
+    sel.innerHTML = '<option value="">Todos os convidados</option>';
+    [...new Set(allPhotos.map(p=>p.sender_name))].sort().forEach(n => {
+      const o=document.createElement('option'); o.value=n; o.textContent=n; sel.appendChild(o);
+    });
+    renderGallery(allPhotos);
+  }
+  function filterGallery() {
+    const v = document.getElementById('filter-guest').value;
+    renderGallery(v ? allPhotos.filter(p=>p.sender_name===v) : allPhotos);
+  }
+  function renderGallery(photos) {
+    const grid = document.getElementById('pg-gallery-grid');
+    grid.innerHTML = '';
+    if (!photos.length) { grid.innerHTML='<div class="pg-empty">Nenhuma foto encontrada.</div>'; return; }
+    photos.forEach(p => {
+      const initials = (p.sender_name||'C').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+      const date = new Date(p.uploaded_at).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+      const card=document.createElement('div'); card.className='pg-card';
+      card.innerHTML=`<div class="pg-card-img-wrap"><img src="${p.public_url}" loading="lazy" alt=""><button class="pg-card-dl" onclick="dl('${p.public_url}','${p.sender_name}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button></div><div class="pg-meta"><div class="pg-avatar">${initials}</div><span class="pg-name">${p.sender_name}</span><span class="pg-time">${date}</span></div>`;
+      card.querySelector('img').addEventListener('click', ()=>openLb(p.public_url, p.sender_name));
+      grid.appendChild(card);
+    });
+  }
+ 
+  function dl(url, name) {
+    const a=document.createElement('a'); a.href=url; a.download=`foto-${name}-${Date.now()}.jpg`; a.target='_blank'; a.click();
+  }
+  function downloadAll() {
+    if (!allPhotos.length) { showToast('Nenhuma foto para baixar', true); return; }
+    const limit = Math.min(allPhotos.length, 30);
+    showToast(`Baixando ${limit} fotos...`);
+    allPhotos.slice(0,limit).forEach((p,i) => setTimeout(()=>dl(p.public_url,p.sender_name), i*350));
+    if (allPhotos.length>30) showToast('São muitas fotos! Use o filtro por convidado para baixar em partes.');
+  }
+  function downloadCurrent() { dl(lbUrl, lbName); }
+ 
+  // ── Lightbox ──
+  function openLb(url, name) {
+    lbUrl=url; lbName=name;
+    document.getElementById('lightbox-img').src=url;
+    document.getElementById('lightbox-name').textContent='📸 '+name;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); document.getElementById('lightbox-img').src=''; }
+ 
+  // ── Toast ──
+  function showToast(msg, isError=false) {
+    const t=document.getElementById('toast');
+    t.textContent=msg; t.className='toast show'+(isError?' error':'');
+    setTimeout(()=>t.className='toast',4000);
+  }
+ 
+  document.addEventListener('DOMContentLoaded', initSupabase);
+</script>
+</body>
+</html>
